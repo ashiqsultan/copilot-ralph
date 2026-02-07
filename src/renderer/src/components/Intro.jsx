@@ -75,14 +75,14 @@ const Intro = () => {
         </div>
 
         {/* Action buttons side by side */}
-        <div className="flex gap-0.5">
+        <div className="flex gap-3">
           {/* Open folder – clickable */}
           <button
             onClick={handleOpenFolder}
-            className="flex-1 flex flex-col items-center gap-1 px-3 py-3 rounded-md hover:bg-gh-surface border border-transparent hover:border-gh-border transition-colors group"
+            className="flex-1 flex flex-col items-center gap-2 px-4 py-4 rounded-lg border border-transparent hover:border-gh-blue transition-all group shadow-sm hover:shadow-md"
           >
-            <IconFolder size={20} className="text-gh-text-muted group-hover:text-gh-blue" />
-            <span className="text-sm text-gh-text group-hover:text-gh-blue transition-colors">
+            <IconFolder size={30} className="text-gh-blue group-hover:scale-110 transition-all" />
+            <span className="text-sm font-medium text-gh-blue transition-colors">
               Open Folder
             </span>
           </button>
@@ -90,10 +90,10 @@ const Intro = () => {
           {/* New project – clickable */}
           <button
             onClick={handleNewProject}
-            className="flex-1 flex flex-col items-center gap-1 px-3 py-3 rounded-md hover:bg-gh-surface border border-transparent hover:border-gh-border transition-colors group"
+            className="flex-1 flex flex-col items-center gap-2 px-4 py-4 rounded-lg border border-transparent hover:border-gh-blue transition-all group shadow-sm hover:shadow-md"
           >
-            <IconFolderPlus size={20} className="text-gh-text-muted group-hover:text-gh-blue" />
-            <span className="text-sm text-gh-text group-hover:text-gh-blue transition-colors">
+            <IconFolderPlus size={30} className="text-gh-blue group-hover:scale-110 transition-all" />
+            <span className="text-sm font-medium text-gh-blue transition-colors">
               New Project
             </span>
           </button>
