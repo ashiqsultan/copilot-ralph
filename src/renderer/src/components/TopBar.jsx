@@ -94,19 +94,19 @@ const TopBar = () => {
             {folderPath ? (
               <>
                 <div className="flex items-center justify-center gap-2">
-                  <div className="text-white font-semibold text-base truncate">
-                    {folderPath.split('/').filter(Boolean).pop()}
-                  </div>
+                  <Tooltip text={folderPath} position="bottom">
+                    <div className="text-white font-semibold text-base truncate">
+                      {folderPath.split('/').filter(Boolean).pop()}
+                    </div>
+                  </Tooltip>
+
                   <button
                     onClick={handleOpenInExplorer}
-                    className="flex-shrink-0 text-gh-text-muted hover:text-gh-green transition-colors"
+                    className="flex-shrink-0 text-gh-text-muted hover:text-gh-green transition-colors cursor-pointer"
                     title="Open in explorer"
                   >
-                    <IconFolderOpen size={18} />
+                    <IconFolderOpen size={20} />
                   </button>
-                </div>
-                <div className="text-gh-text-muted font-mono text-xs truncate mt-1">
-                  {folderPath}
                 </div>
               </>
             ) : (
