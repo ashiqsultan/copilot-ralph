@@ -24,7 +24,7 @@ import {
   setPrdExecutorModel
 } from './helpers/store'
 import { readProgressFile, clearProgressFile } from './progressTxtHelpers'
-import { getGitLog } from './gitHelpers'
+import { getGitLog, getCommitFiles, getFileDiff } from './gitHelpers'
 import { getProjectFiles } from './getProjectFiles'
 
 let mainWindow = null
@@ -329,6 +329,16 @@ ipcMain.handle('fs:clearProgressFile', async (event, folderPath) => {
 // IPC handler for getting git log
 ipcMain.handle('git:getLog', async (event, folderPath) => {
   return getGitLog(folderPath)
+})
+
+// IPC handler for getting files changed in a commit
+ipcMain.handle('git:getCommitFiles', async (event, folderPath, commitHash) => {
+  return getCommitFiles(folderPath, commitHash)
+})
+
+// IPC handler for getting diff of a file in a commit
+ipcMain.handle('git:getFileDiff', async (event, folderPath, commitHash, filePath) => {
+  return getFileDiff(folderPath, commitHash, filePath)
 })
 
 // IPC handler for getting all project files recursively
