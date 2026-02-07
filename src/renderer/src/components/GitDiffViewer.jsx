@@ -3,12 +3,7 @@ import 'react-diff-view/style/index.css'
 import './GitDiffViewer.css'
 
 const renderFile = ({ oldRevision, newRevision, type, hunks }) => (
-  <Diff
-    key={oldRevision + '-' + newRevision}
-    viewType="split"
-    diffType={type}
-    hunks={hunks}
-  >
+  <Diff key={oldRevision + '-' + newRevision} viewType="split" diffType={type} hunks={hunks}>
     {(hunks) => hunks.map((hunk) => <Hunk key={hunk.content} hunk={hunk} />)}
   </Diff>
 )
@@ -20,11 +15,7 @@ const GitDiffViewer = ({ diffText }) => {
 
   const files = parseDiff(diffText)
 
-  return (
-    <div className="git-diff-container p-4">
-      {files.map(renderFile)}
-    </div>
-  )
+  return <div className="git-diff-container p-4">{files.map(renderFile)}</div>
 }
 
 export default GitDiffViewer
