@@ -1,0 +1,96 @@
+/* GitHub Dark Mode theme for react-diff-view */
+.git-diff-container {
+  --diff-background-color: #0d1117;
+  --diff-text-color: #e6edf3;
+  --diff-font-family: 'Fira Code', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  --diff-selection-background-color: #1f6feb;
+  --diff-selection-text-color: #ffffff;
+  --diff-gutter-insert-background-color: #033a16;
+  --diff-gutter-insert-text-color: #7ee787;
+  --diff-gutter-delete-background-color: #5a1e1e;
+  --diff-gutter-delete-text-color: #ff7b72;
+  --diff-gutter-normal-background-color: #0d1117;
+  --diff-gutter-normal-text-color: #6e7681;
+  --diff-gutter-selected-background-color: #1f3442;
+  --diff-gutter-selected-text-color: #e6edf3;
+  --diff-code-insert-background-color: #033a16;
+  --diff-code-insert-text-color: #e6edf3;
+  --diff-code-delete-background-color: #5a1e1e;
+  --diff-code-delete-text-color: #e6edf3;
+  --diff-code-insert-edit-background-color: #044620;
+  --diff-code-insert-edit-text-color: #ffffff;
+  --diff-code-delete-edit-background-color: #6e1e21;
+  --diff-code-delete-edit-text-color: #ffffff;
+  --diff-code-selected-background-color: #1f3442;
+  --diff-code-selected-text-color: #e6edf3;
+  --diff-omit-gutter-line-color: #f85149;
+
+  background-color: #0d1117;
+  color: #e6edf3;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.git-diff-container .diff {
+  border: 1px solid #30363d;
+  background-color: #0d1117;
+}
+
+.git-diff-container .diff-gutter {
+  background-color: #0d1117;
+  border-right: 1px solid #30363d;
+  user-select: none;
+}
+
+.git-diff-container .diff-gutter-normal {
+  background-color: #0d1117;
+  color: #6e7681;
+}
+
+.git-diff-container .diff-gutter-insert {
+  background-color: #033a16;
+  color: #7ee787;
+}
+
+.git-diff-container .diff-gutter-delete {
+  background-color: #5a1e1e;
+  color: #ff7b72;
+}
+
+.git-diff-container .diff-code {
+  background-color: #0d1117;
+  color: #e6edf3;
+}
+
+.git-diff-container .diff-code-insert {
+  background-color: #033a16;
+}
+
+.git-diff-container .diff-code-delete {
+  background-color: #5a1e1e;
+}
+
+.git-diff-container .diff-code-insert .diff-code-edit {
+  background-color: #044620;
+}
+
+.git-diff-container .diff-code-delete .diff-code-edit {
+  background-color: #6e1e21;
+}
+
+.git-diff-container .diff-line {
+  min-height: 20px;
+  line-height: 20px;
+}
+
+.git-diff-container .diff-line-insert {
+  background-color: #033a16 !important;
+}
+
+.git-diff-container .diff-line-delete {
+  background-color: #5a1e1e !important;
+}
+
+.git-diff-container .diff-code-edit {
+  font-weight: 600;
+}

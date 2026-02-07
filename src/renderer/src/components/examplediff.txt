@@ -1,0 +1,38 @@
+diff --git a/src/renderer/src/components/TopBar.jsx b/src/renderer/src/components/TopBar.jsx
+index fe7ebf3..3e31dc8 100644
+--- a/src/renderer/src/components/TopBar.jsx
++++ b/src/renderer/src/components/TopBar.jsx
+@@ -94,20 +94,20 @@ const TopBar = () => {
+             {folderPath ? (
+               <>
+                 <div className="flex items-center justify-center gap-2">
+-                  <Tooltip text={folderPath} position="bottom">
+-                    <div className="text-white font-semibold text-base truncate">
+-                      {folderPath.split('/').filter(Boolean).pop()}
+-                    </div>
+-                  </Tooltip>
+-
++                  <div className="text-white font-semibold text-base truncate">
++                    {folderPath.split('/').filter(Boolean).pop()}
++                  </div>
+                   <button
+                     onClick={handleOpenInExplorer}
+-                    className="flex-shrink-0 text-gh-text-muted hover:text-gh-green transition-colors cursor-pointer"
++                    className="flex-shrink-0 text-gh-text-muted hover:text-gh-green transition-colors"
+                     title="Open in explorer"
+                   >
+-                    <IconFolderOpen size={20} />
++                    <IconFolderOpen size={18} />
+                   </button>
+                 </div>
++                <div className="text-gh-text-muted font-mono text-xs truncate mt-1">
++                  {folderPath}
++                </div>
+               </>
+             ) : (
+               <div className="text-gh-text-muted">
+~
+~
+~
+~
+~
