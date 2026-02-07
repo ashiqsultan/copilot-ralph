@@ -179,12 +179,12 @@ const GitLogsTab = () => {
         ) : commitFiles.length === 0 ? (
           <div className="text-gh-text-muted text-sm">No files changed in this commit.</div>
         ) : (
-          <ul className="flex-1 overflow-auto space-y-1">
+          <ul className="flex-1 overflow-auto space-y-2">
             {commitFiles.map((file) => (
               <li key={file.path}>
                 <button
                   onClick={() => handleFileClick(file)}
-                  className="w-full text-left px-3 py-1.5 rounded hover:bg-gh-bg-secondary text-sm text-gh-text-primary font-mono truncate transition-colors"
+                  className="w-full text-left px-3 py-2.5 rounded-md border border-gh-border hover:border-gh-blue hover:bg-gh-surface text-sm text-gh-text-primary font-mono truncate transition-all cursor-pointer"
                 >
                   {statusLabel(file.status)}
                   {file.path}
@@ -214,16 +214,14 @@ const GitLogsTab = () => {
       ) : commits.length === 0 ? (
         <div className="text-gh-text-muted text-sm">No commits found.</div>
       ) : (
-        <ul className="flex-1 overflow-auto space-y-1">
+        <ul className="flex-1 overflow-auto space-y-2">
           {commits.map((commit) => (
             <li key={commit.hash}>
               <button
                 onClick={() => handleCommitClick(commit)}
-                className="w-full text-left px-3 py-1.5 rounded hover:bg-gh-bg-secondary text-sm text-gh-text-primary transition-colors"
+                className="w-full text-left px-3 py-2.5 rounded-md border border-gh-border hover:border-gh-blue hover:bg-gh-surface text-sm text-gh-text-primary transition-all cursor-pointer"
               >
-                <span className="text-gh-text-muted font-mono mr-2">
-                  {commit.hash.slice(0, 7)}
-                </span>
+                <span className="text-gh-text-muted font-mono mr-2">{commit.hash.slice(0, 7)}</span>
                 {commit.message}
               </button>
             </li>

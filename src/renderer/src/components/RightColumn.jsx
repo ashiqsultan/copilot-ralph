@@ -322,7 +322,7 @@ const RightColumn = () => {
               onClick={handleStartPlanClick}
               disabled={isRunning || isPlanRunning}
               className={cn(
-                `flex items-center justify-center bg-gh-blue text-white p-2 rounded-md text-sm transition-colors hover:bg-gh-green-hover`,
+                `flex items-center justify-center bg-gh-blue text-white p-2.5 py-1 rounded-md text-xs transition-colors hover:bg-gh-green-hover`,
                 { 'opacity-50 cursor-not-allowed': isRunning || isPlanRunning }
               )}
             >
@@ -336,11 +336,12 @@ const RightColumn = () => {
               onClick={handleStartClick}
               disabled={isRunning || isPlanRunning}
               className={cn(
-                `flex items-center justify-center bg-gh-green text-white p-2 rounded-md text-sm transition-colors hover:bg-gh-green-hover`,
+                `flex items-center justify-center bg-gh-green text-white p-2.5 py-1 rounded-md text-xs transition-colors hover:bg-gh-green-hover`,
                 { 'opacity-50 cursor-not-allowed': isRunning || isPlanRunning }
               )}
             >
-              <IconPlayerPlayFilled size={18} strokeWidth={2} />
+              <IconPlayerPlayFilled size={18} strokeWidth={2} className="mr-1" />
+              Start
             </button>
           </Tooltip>
 
@@ -349,7 +350,7 @@ const RightColumn = () => {
               onClick={handleAbortClick}
               disabled={!isRunning && !isPlanRunning}
               className={cn(
-                `flex items-center justify-center border border-gh-red text-gh-red p-2 rounded-md text-sm transition-colors duration-150 ease-in-out opacity-50 cursor-not-allowed`,
+                `flex items-center justify-center border border-gh-red text-gh-red px-2 py-1 rounded-md text-xs transition-colors duration-150 ease-in-out opacity-50 cursor-not-allowed`,
                 {
                   'hover:bg-gh-red hover:text-white hover:border-gh-red': isRunning || isPlanRunning
                 }
@@ -373,7 +374,7 @@ const RightColumn = () => {
       {/* Output Container */}
       <div
         ref={outputContainerRef}
-        className="flex-1 min-h-0 bg-gh-surface rounded-md border border-gh-border p-4 font-mono text-sm text-gh-text overflow-y-auto"
+        className="flex-1 min-h-0 bg-gh-surface rounded-md border border-gh-border p-4 font-mono text-xs text-gh-text overflow-y-auto"
       >
         {outputLines.length === 0 ? (
           <div className="text-gh-text-muted italic">Progress will appear here</div>

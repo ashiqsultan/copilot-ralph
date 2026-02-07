@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { IconChevronDown, IconLoader2 } from '@tabler/icons-react'
+import claudeLogo from '../assets/claude-ai-icon.svg'
+import geminiLogo from '../assets/gemini.svg'
+import openaiLogo from '../assets/openai_dark.svg'
 
 const ModelSelector = () => {
   const dropdownRef = useRef(null)
@@ -9,6 +12,15 @@ const ModelSelector = () => {
   const [selectedModel, setSelectedModel] = useState('')
   const [isLoadingModels, setIsLoadingModels] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+
+  // Get logo based on model name
+  const getModelLogo = (modelName) => {
+    const name = (modelName || '').toLowerCase()
+    if (name.startsWith('claude')) return claudeLogo
+    if (name.startsWith('gemini')) return geminiLogo
+    if (name.startsWith('gpt')) return openaiLogo
+    return null
+  }
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -63,7 +75,7 @@ const ModelSelector = () => {
       <button
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
         disabled={isLoadingModels}
-        className="flex items-center gap-2 border border-gh-border bg-gh-surface text-gh-text px-3 py-1.5 rounded-md text-sm hover:bg-gh-surface-hover transition-colors min-w-[140px]"
+        className="flex items-center gap-2 border border-gh-border bg-gh-surface text-gh-text px-3 py-1.5 rounded-md text-xs hover:bg-gh-surface-hover transition-colors min-w-[140px]"
       >
         {isLoadingModels ? (
           <>
@@ -72,6 +84,7 @@ const ModelSelector = () => {
           </>
         ) : (
           <>
+            {getModelLogo(selectedModel) && <img src={getModelLogo(selectedModel)} alt="" className="w-4 h-4" />}
             <span className="truncate flex-1 text-left">{selectedModel || 'Select model'}</span>
             <IconChevronDown
               size={16}
@@ -87,6 +100,7 @@ const ModelSelector = () => {
           {models.map((model) => {
             const modelId = model.id || model.name || model
             const modelName = model.name || model.id || model
+            const logo = getModelLogo(modelName)
             return (
               <button
                 key={modelId}
@@ -96,11 +110,12 @@ const ModelSelector = () => {
                   // Save selection to store
                   await window.electron.ipcRenderer.invoke('set-prd-executor-model', modelId)
                 }}
-                className={`w-full text-left px-3 py-2 text-sm hover:bg-gh-bg transition-colors ${
+                className={`w-full text-left px-3 py-2 text-sm hover:bg-gh-bg transition-colors flex items-center gap-2 ${
                   selectedModel === modelId ? 'bg-gh-blue-subtle text-gh-blue' : 'text-gh-text'
                 }`}
               >
-                {modelName}
+                {logo && <img src={logo} alt="" className="w-4 h-4 flex-shrink-0" />}
+                <span className="truncate">{modelName}</span>
               </button>
             )
           })}
