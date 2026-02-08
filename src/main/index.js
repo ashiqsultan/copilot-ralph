@@ -26,6 +26,7 @@ import {
 import { readProgressFile, clearProgressFile } from './progressTxtHelpers'
 import { getGitLog, getCommitFiles, getFileDiff } from './gitHelpers'
 import { getProjectFiles } from './getProjectFiles'
+import { isVSCodeAvailable, openInVSCode } from './helpers/check_vscode'
 
 let mainWindow = null
 
@@ -406,4 +407,14 @@ ipcMain.handle('dialog:selectImages', async (event, folderPath) => {
   }
 
   return { success: true, attachments }
+})
+
+// IPC handler for checking if VSCode is available
+ipcMain.handle('vscode:isAvailable', async () => {
+  return isVSCodeAvailable()
+})
+
+// IPC handler for opening folder in VSCode
+ipcMain.handle('vscode:openFolder', async (event, folderPath) => {
+  return openInVSCode(folderPath)
 })

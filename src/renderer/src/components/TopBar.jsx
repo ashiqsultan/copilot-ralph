@@ -1,6 +1,6 @@
 import { useCallback, useState, useEffect } from 'react'
 import { useAppStore } from '../store/appStore'
-import { IconFolderOpen, IconSettings } from '@tabler/icons-react'
+import { IconFolderOpen, IconSettings, IconBrandVscode } from '@tabler/icons-react'
 import Logo from './Logo'
 import Tooltip from './Tooltip'
 
@@ -9,7 +9,21 @@ const TopBar = () => {
   const setFolderPath = useAppStore((state) => state.setFolderPath)
   const [showNewProjectDialog, setShowNewProjectDialog] = useState(false)
   const [projectName, setProjectName] = useState('')
+  const [isVSCodeAvailable, setIsVSCodeAvailable] = useState(false)
   const setIsCopilotSettingsOpen = useAppStore((state) => state.setIsCopilotSettingsOpen)
+
+  // Check if VSCode is available on mount
+  useEffect(() => {
+    const checkVSCode = async () => {
+      try {
+        const available = await window.electron.ipcRenderer.invoke('vscode:isAvailable')
+        setIsVSCodeAvailable(available)
+      } catch (error) {
+        console.error('Error checking VSCode availability:', error)
+      }
+    }
+    checkVSCode()
+  }, [])
 
   // Listen for menu actions
   useEffect(() => {
@@ -77,6 +91,20 @@ const TopBar = () => {
     }
   }, [folderPath])
 
+  // Handle opening folder in VSCode
+  const handleOpenInVSCode = useCallback(async () => {
+    if (folderPath) {
+      try {
+        const result = await window.electron.ipcRenderer.invoke('vscode:openFolder', folderPath)
+        if (!result.success) {
+          console.error('Failed to open folder in VSCode:', result.error)
+        }
+      } catch (error) {
+        console.error('Error opening folder in VSCode:', error)
+      }
+    }
+  }, [folderPath])
+
   const onCopilotIconClick = () => {
     setIsCopilotSettingsOpen(true)
     console.log('oncopilot buttonclick')
@@ -107,6 +135,16 @@ const TopBar = () => {
                   >
                     <IconFolderOpen size={20} />
                   </button>
+
+                  {isVSCodeAvailable && (
+                    <button
+                      onClick={handleOpenInVSCode}
+                      className="flex-shrink-0 text-gh-text-muted hover:text-gh-green transition-colors cursor-pointer"
+                      title="Open in VSCode"
+                    >
+                      <IconBrandVscode size={20} />
+                    </button>
+                  )}
                 </div>
               </>
             ) : (
