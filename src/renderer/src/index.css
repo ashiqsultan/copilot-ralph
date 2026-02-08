@@ -2,30 +2,30 @@
 
 @theme {
   /* Backgrounds - The "Lights Out" look */
-  --color-gh-bg: #000000;            /* Pure black background */
-  --color-gh-surface: #16181c;       /* Slightly lighter for cards/inputs */
-  
+  --color-gh-bg: #000000; /* Pure black background */
+  --color-gh-surface: #16181c; /* Slightly lighter for cards/inputs */
+
   /* Borders - Subtle and thin */
-  --color-gh-border: #2f3336;        /* Standard Twitter border */
-  --color-gh-border-muted: #202327;  /* Muted separators */
-  
+  --color-gh-border: #2f3336; /* Standard Twitter border */
+  --color-gh-border-muted: #202327; /* Muted separators */
+
   /* Text - High contrast */
-  --color-gh-text: #e7e9ea;          /* Main white text */
-  --color-gh-text-muted: #71767b;    /* Secondary/Username grey */
-  --color-gh-text-subtle: #536471;   /* Tertiary/Timestamp grey */
-  
+  --color-gh-text: #e7e9ea; /* Main white text */
+  --color-gh-text-muted: #71767b; /* Secondary/Username grey */
+  --color-gh-text-subtle: #536471; /* Tertiary/Timestamp grey */
+
   /* Accents - Twitter Blue */
-  --color-gh-green: #1d9bf0;         /* The main "Post" blue */
-  --color-gh-green-hover: #1a8cd8;   /* Slightly darker blue on hover */
-  --color-gh-green-bright: #8ecdf8;  /* Light blue for active icons/glows */
-  
+  --color-gh-green: #1d9bf0; /* The main "Post" blue */
+  --color-gh-green-hover: #1a8cd8; /* Slightly darker blue on hover */
+  --color-gh-green-bright: #8ecdf8; /* Light blue for active icons/glows */
+
   /* Status Colors */
-  --color-gh-blue: #1d9bf0;          /* Links and verification badges */
-  --color-gh-blue-focus: #1d9bf033;  /* Transparent blue for ring focus */
-  --color-gh-yellow: #ffd400;        /* Gold (Verified/Premium) */
-  --color-gh-red: #f4212e;           /* Heart/Like red */
+  --color-gh-blue: #1d9bf0; /* Links and verification badges */
+  --color-gh-blue-focus: #1d9bf033; /* Transparent blue for ring focus */
+  --color-gh-yellow: #ffd400; /* Gold (Verified/Premium) */
+  --color-gh-red: #f4212e; /* Heart/Like red */
   --color-plan-mode: oklch(59.6% 0.145 163.225);
-  --color-plan-mode-hover: oklch(43.2% 0.095 166.913)
+  --color-plan-mode-hover: oklch(43.2% 0.095 166.913);
 }
 
 body {
