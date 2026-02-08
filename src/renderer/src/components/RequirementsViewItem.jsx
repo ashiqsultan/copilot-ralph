@@ -1,11 +1,11 @@
-import { IconTrash, IconEdit, IconCircleCheck, IconCircleDashed } from '@tabler/icons-react'
+import { IconTrash, IconEdit, IconCircleCheck, IconCircleDashed, IconDotsCircleHorizontal } from '@tabler/icons-react'
 
 const StatusIcon = ({ isDone, isItemWorking }) => {
   if (isItemWorking) {
     return (
       <IconCircleDashed
-        size={20}
-        strokeWidth={2}
+        size={22}
+        strokeWidth={3}
         className="text-amber-500 animate-spin-slow"
         title="In Progress"
       />
@@ -14,9 +14,9 @@ const StatusIcon = ({ isDone, isItemWorking }) => {
   return (
     <>
       {isDone ? (
-        <IconCircleCheck size={20} strokeWidth={2} className="text-green-500" title="Done" />
+        <IconCircleCheck size={22} strokeWidth={2} className="text-green-500" title="Done" />
       ) : (
-        <IconCircleDashed size={20} strokeWidth={2} className="text-blue-500" title="In Progress" />
+        <IconDotsCircleHorizontal size={22} strokeWidth={2.5} className="text-blue-500" title="In Progress" />
       )}
     </>
   )
@@ -62,7 +62,9 @@ const RequirementsViewItem = ({ item, workingItemId, onEdit, onDelete }) => {
         {/* plan */}
         {item.plan && (
           <div className="mt-1">
-            <p className="text-sm text-gh-text-muted whitespace-pre-line"><span className="font-medium text-gh-text">Plan:</span> {item.plan}</p>
+            <p className="text-sm text-gh-text-muted whitespace-pre-line">
+              <span className="font-medium text-gh-text">Plan:</span> {item.plan}
+            </p>
           </div>
         )}
         {/* attachments */}
