@@ -315,60 +315,73 @@ const RightColumn = () => {
   return (
     <div className="bg-gh-bg flex flex-col flex-1 border-l border-gh-border p-6 overflow-hidden">
       {/* Header with button and status */}
-      <div className="flex items-center justify-between pb-4 flex-shrink-0">
-        <div className="flex items-center gap-3">
-          <Tooltip text="Start Plan Mode" position="bottom">
-            <button
-              onClick={handleStartPlanClick}
-              disabled={isRunning || isPlanRunning}
-              className={cn(
-                `flex items-center justify-center bg-gh-blue text-white p-2.5 py-1 rounded-md text-xs transition-colors hover:bg-gh-green-hover`,
-                { 'opacity-50 cursor-not-allowed': isRunning || isPlanRunning }
-              )}
-            >
-              <IconListCheck size={18} strokeWidth={2} className="mr-1" />
-              Plan
-            </button>
-          </Tooltip>
+      <div className="flex items-center justify-between gap-2 flex-wrap pb-6">
+        <div className="flex gap-4 flex-wrap">
+          <div>
+            <Tooltip text="Start Plan Mode" position="bottom">
+              <button
+                onClick={handleStartPlanClick}
+                disabled={isRunning || isPlanRunning}
+                className={cn(
+                  `flex items-center justify-center bg-plan-mode text-white p-3 py-1 rounded-md text-xs transition-colors hover:bg-plan-mode-hover`,
+                  { 'opacity-50 cursor-not-allowed': isRunning || isPlanRunning }
+                )}
+              >
+                <IconListCheck size={18} strokeWidth={2} className="mr-1" />
+                Plan
+              </button>
+            </Tooltip>
+          </div>
 
-          <Tooltip text="Start Building" position="bottom">
-            <button
-              onClick={handleStartClick}
-              disabled={isRunning || isPlanRunning}
-              className={cn(
-                `flex items-center justify-center bg-gh-green text-white p-2.5 py-1 rounded-md text-xs transition-colors hover:bg-gh-green-hover`,
-                { 'opacity-50 cursor-not-allowed': isRunning || isPlanRunning }
-              )}
-            >
-              <IconPlayerPlayFilled size={18} strokeWidth={2} className="mr-1" />
-              Start
-            </button>
-          </Tooltip>
+          <div>
+            <Tooltip text="Start Building" position="bottom">
+              <button
+                onClick={handleStartClick}
+                disabled={isRunning || isPlanRunning}
+                className={cn(
+                  `flex items-center justify-center bg-gh-green text-white p-3 py-1 rounded-md text-xs transition-colors hover:bg-gh-green-hover`,
+                  { 'opacity-50 cursor-not-allowed': isRunning || isPlanRunning }
+                )}
+              >
+                <IconPlayerPlayFilled size={18} strokeWidth={2} className="mr-1" />
+                Start
+              </button>
+            </Tooltip>
+          </div>
 
-          <Tooltip text="Abort" position="bottom">
-            <button
-              onClick={handleAbortClick}
-              disabled={!isRunning && !isPlanRunning}
-              className={cn(
-                `flex items-center justify-center border border-gh-red text-gh-red px-2 py-1 rounded-md text-xs transition-colors duration-150 ease-in-out opacity-50 cursor-not-allowed`,
-                {
-                  'hover:bg-gh-red hover:text-white hover:border-gh-red': isRunning || isPlanRunning
-                }
-              )}
-            >
-              <IconCancel size={18} strokeWidth={2} />
-            </button>
-          </Tooltip>
+          {/* Status Indicator */}
 
-          {/* Model Selector */}
-          <ModelSelector />
+          <div className="flex justify-center items-center gap-1.5">
+            <div className={`w-3 h-3 rounded-full ${getStatusDotClass()}`} />
+            <span className="text-sm text-gh-text-muted">{getStatusText()}</span>
+          </div>
         </div>
 
-        {/* Status Indicator */}
-        <div className="flex items-center gap-2 pl-4">
-          <div className={`w-3 h-3 rounded-full ${getStatusDotClass()}`} />
-          <span className="text-sm text-gh-text-muted">{getStatusText()}</span>
+        <div className="flex gap-4 flex-wrap">
+          <div>
+            <ModelSelector />
+          </div>
+
+          <div>
+            <Tooltip text="Abort" position="bottom">
+              <button
+                onClick={handleAbortClick}
+                disabled={!isRunning && !isPlanRunning}
+                className={cn(
+                  `flex items-center justify-center border border-gh-red text-gh-red px-2 py-1 rounded-md text-xs transition-colors duration-150 ease-in-out opacity-50 cursor-not-allowed`,
+                  {
+                    'hover:bg-gh-red hover:text-white hover:border-gh-red':
+                      isRunning || isPlanRunning
+                  }
+                )}
+              >
+                <IconCancel size={18} strokeWidth={2} />
+              </button>
+            </Tooltip>
+          </div>
         </div>
+
+        {/* Model Selector */}
       </div>
 
       {/* Output Container */}
@@ -377,7 +390,11 @@ const RightColumn = () => {
         className="flex-1 min-h-0 bg-gh-surface rounded-md border border-gh-border p-4 font-mono text-xs text-gh-text overflow-y-auto"
       >
         {outputLines.length === 0 ? (
-          <div className="text-gh-text-muted italic">Progress will appear here</div>
+          !folderPath ? (
+            <div className="text-gh-text-muted italic">Please select a folder to begin</div>
+          ) : (
+            <div className="text-gh-text-muted italic">Progress will appear here</div>
+          )
         ) : (
           outputLines.map((line) => (
             <div key={line.id} className={getOutputLineClass(line.type)}>
