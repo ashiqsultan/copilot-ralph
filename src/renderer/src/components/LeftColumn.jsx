@@ -4,8 +4,7 @@ import RequirementsList from './RequirementsList'
 import Intro from './Intro'
 import ProgressTab from './ProgressTab'
 import GitLogsTab from './GitLogsTab'
-import { IconFilePlus, IconFileText, IconHistory, IconBrandGit } from '@tabler/icons-react'
-import Tooltip from './Tooltip'
+import { IconFileText, IconHistory, IconBrandGit } from '@tabler/icons-react'
 import TabHeaderItem from './TabHeaderItem'
 
 const LeftColumn = () => {
@@ -16,15 +15,8 @@ const LeftColumn = () => {
 
   const [activeTab, setActiveTab] = useState('requirements')
 
-  // Check for prd.json file when folder changes
-  useEffect(() => {
-    if (folderPath) {
-      checkPrdFile(folderPath)
-    }
-  }, [folderPath])
-
-  // Check for prd.json file
-  const checkPrdFile = useCallback(
+  // Load prd.json file when folder changes (auto-creates if not exists)
+  const loadPrdFile = useCallback(
     async (path) => {
       if (!path) return
 
@@ -47,49 +39,18 @@ const LeftColumn = () => {
     [setHasPrdFile, setPrdItems]
   )
 
-  // Create prd.json file
-  const createPrdFile = useCallback(async () => {
-    if (!folderPath) {
-      console.error('No folder path provided')
-      return
+  useEffect(() => {
+    if (folderPath) {
+      loadPrdFile(folderPath)
     }
-
-    const defaultPrd = { id: 0, title: 'default', description: '', isDone: false }
-
-    try {
-      const success = await window.electron.ipcRenderer.invoke(
-        'fs:createPrdFile',
-        folderPath,
-        JSON.stringify(defaultPrd, null, 2)
-      )
-
-      if (success) {
-        console.log('prd.json created successfully')
-        await checkPrdFile(folderPath)
-      }
-    } catch (error) {
-      console.error('Error creating PRD file:', error)
-    }
-  }, [folderPath, checkPrdFile])
+  }, [folderPath, loadPrdFile])
 
   return (
     <div className="bg-gh-bg p-6 h-full flex flex-col">
       {/* No project message (shown when no folder is selected) */}
       {!folderPath && <Intro />}
 
-      {/* Create PRD button (shown when folder selected but no prd.json exists) */}
-      {folderPath && !hasPrdFile && (
-        <Tooltip text="Create prd.json" position="right">
-          <button
-            onClick={createPrdFile}
-            className="mb-4 bg-gh-green hover:bg-gh-green-hover text-white font-medium p-2 rounded-md flex items-center justify-center"
-          >
-            <IconFilePlus size={20} strokeWidth={2} />
-          </button>
-        </Tooltip>
-      )}
-
-      {/* Tab view (shown when prd.json exists) */}
+      {/* Tab view (shown when folder is selected and prd.json loaded) */}
       {folderPath && hasPrdFile && (
         <>
           {/* Tab headers */}

@@ -221,10 +221,21 @@ ipcMain.handle('dialog:openInExplorer', async (event, folderPath) => {
 
 ipcMain.handle('fs:readPrdFile', async (event, folderPath) => {
   try {
-    const prdPath = path.join(folderPath, '.copilot_ralph', 'prd.json')
-    const content = await fs.readFile(prdPath, 'utf-8')
-    return JSON.parse(content)
+    const copilotRalphDir = path.join(folderPath, '.copilot_ralph')
+    const prdPath = path.join(copilotRalphDir, 'prd.json')
+
+    try {
+      const content = await fs.readFile(prdPath, 'utf-8')
+      return JSON.parse(content)
+    } catch (readError) {
+      // File doesn't exist, create folder and file
+      await fs.mkdir(copilotRalphDir, { recursive: true })
+      const defaultPrd = [{ id: 0, title: 'default', description: '', isDone: false }]
+      await fs.writeFile(prdPath, JSON.stringify(defaultPrd, null, 2), 'utf-8')
+      return defaultPrd
+    }
   } catch (error) {
+    console.error('Error in fs:readPrdFile:', error)
     return null
   }
 })
