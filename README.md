@@ -1,34 +1,38 @@
-# copilot_ralph
+# Copilot Ralph
 
-An Electron application with React
+## What is this
 
-## Recommended IDE Setup
+A desktop application to define requirements in a simple UI and execute using copilot in a loop mode.
 
-- [VSCode](https://code.visualstudio.com/) + [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) + [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+### Benifits
 
-## Project Setup
+- Contains plan mode
+- Each requirement runs in its own call, so the context window can focus on the current task
+- Does git commit on each change
+- View what files changed in git viewet
+- Full visibiliy on whats happening as everything is store as plain json and txt files.
 
-### Install
+### How it works
 
-```bash
-$ npm install
-```
+The requirements are stored in plain JSON file
+Plan mode is optional, but recommended. The entire plan is sent as a single call to AI.
+The plan is stored for each requirement
+Starting the execution mode will pick the requirements one by one and build the application
 
-### Development
+### Why I build this?
 
-```bash
-$ npm run dev
-```
+Im poor to have claude subscription and copilot is the only cheapest subscription I can find right now with decent models/
 
-### Build
+## Dev setup
 
-```bash
-# For windows
-$ npm run build:win
+Use npm or bun but fallback to npm if build not working
 
-# For macOS
-$ npm run build:mac
+- Install packages with -> `npm install`
+- Start dev mode -> `npm run dev`
 
-# For Linux
-$ npm run build:linux
-```
+## How to build for prod
+
+- Test package locally -> `npm run package`
+- Build production installer -> `npm run make`
+
+The front end is built in React using Vite. Running the `npm run built` command will create the `dist` folder which contains the final code to be packaged.
