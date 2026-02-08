@@ -287,9 +287,10 @@ const RequirementsList = () => {
       <Tooltip text="Add Requirement" position="right">
         <button
           onClick={handleCreateNewRequirement}
-          className="bg-gh-green hover:bg-gh-green-hover text-white font-medium p-2 rounded-md flex items-center justify-center"
+          className="bg-gh-green hover:bg-gh-green-hover text-white font-medium px-3 py-1.5 rounded-md flex items-center justify-center text-xs"
         >
-          <IconPlus size={20} strokeWidth={2} />
+          <IconPlus size={16} strokeWidth={2} className="mr-2" />
+          New
         </button>
       </Tooltip>
 
