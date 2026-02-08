@@ -12,7 +12,6 @@ import {
   IconLayoutSidebarRightExpand
 } from '@tabler/icons-react'
 import TabHeaderItem from './TabHeaderItem'
-import Tooltip from './Tooltip'
 
 const LeftColumn = () => {
   const folderPath = useAppStore((state) => state.folderPath)

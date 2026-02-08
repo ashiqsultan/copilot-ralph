@@ -341,7 +341,7 @@ const RequirementsList = () => {
             </div>
           )}
           <div>
-            <label className="block text-sm font-medium text-gh-text mb-1">Attachments</label>
+            {/* <label className="block text-sm font-medium text-gh-text mb-1">Attachments</label>
             <Tooltip text={isUploading ? 'Uploading...' : 'Upload Images'} position="right">
               <button
                 onClick={handleUploadImages}
@@ -350,7 +350,7 @@ const RequirementsList = () => {
               >
                 <IconUpload size={18} strokeWidth={2} />
               </button>
-            </Tooltip>
+            </Tooltip> */}
             {formAttachments.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-2">
                 {formAttachments.map((attachment, index) => (
@@ -373,23 +373,22 @@ const RequirementsList = () => {
               </div>
             )}
           </div>
-          <div className="flex gap-2">
-            <Tooltip text="Save" position="bottom">
-              <button
-                onClick={handleSave}
-                className="bg-gh-green hover:bg-gh-green-hover text-white font-medium p-2 rounded-md flex items-center justify-center"
-              >
-                <IconCheck size={18} strokeWidth={2} />
-              </button>
-            </Tooltip>
-            <Tooltip text="Cancel" position="bottom">
-              <button
-                onClick={handleCancel}
-                className="bg-gh-border hover:bg-gh-border-muted text-gh-text font-medium p-2 rounded-md border border-gh-border-muted flex items-center justify-center"
-              >
-                <IconX size={18} strokeWidth={2} />
-              </button>
-            </Tooltip>
+          <div className="flex gap-2 justify-end">
+            <button
+              onClick={handleSave}
+              className="bg-gh-green hover:bg-gh-green-hover text-white font-medium p-2 rounded-md flex items-center justify-center text-xs"
+            >
+              <IconCheck size={18} strokeWidth={2} className="mr-2" />
+              Save
+            </button>
+
+            <button
+              onClick={handleCancel}
+              className="bg-gh-border hover:bg-gh-border-muted text-gh-text font-medium p-2 rounded-md border border-gh-border-muted flex items-center justify-center text-xs"
+            >
+              <IconX size={18} strokeWidth={2} className="mr-2" />
+              Cancel
+            </button>
           </div>
         </div>
       )}
