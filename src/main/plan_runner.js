@@ -9,12 +9,7 @@ import buildPlanPrompt from './buildPlanPrompt'
 
 let currentPlanProcess = null
 
-// Extract JSON plan array from LLM output, handling markdown fences and extra text
-// Expected format: [{id: number, plan: string}, ...]
 function extractPlanJson(outputBuffer) {
-  console.log(" ========= outputBuffer")
-  console.log(outputBuffer)
-
   // Try markdown code fence
   const fenceMatch = outputBuffer.match(/```(?:json)?\s*\n?([\s\S]*?)\n?```/)
   if (fenceMatch && fenceMatch[1]) {
