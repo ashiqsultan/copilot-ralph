@@ -230,7 +230,7 @@ ipcMain.handle('fs:readPrdFile', async (event, folderPath) => {
     } catch (readError) {
       // File doesn't exist, create folder and file
       await fs.mkdir(copilotRalphDir, { recursive: true })
-      const defaultPrd = [{ id: 0, title: 'default', description: '', isDone: false }]
+      const defaultPrd = []
       await fs.writeFile(prdPath, JSON.stringify(defaultPrd, null, 2), 'utf-8')
       return defaultPrd
     }
