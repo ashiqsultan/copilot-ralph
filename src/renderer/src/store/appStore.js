@@ -17,6 +17,9 @@ export const useAppStore = create((set, get) => ({
   // Copilot Settings Modal
   isCopilotSettingsOpen: false,
 
+  // Right Column collapse state
+  isRightColumnCollapsed: false,
+
   // Getters
   getFolderPath: () => get().folderPath,
   getHasPrdFile: () => get().hasPrdFile,
@@ -57,6 +60,10 @@ export const useAppStore = create((set, get) => ({
 
   // Copilot Settings setters
   setIsCopilotSettingsOpen: (isOpen) => set({ isCopilotSettingsOpen: isOpen }),
+
+  // Right Column collapse setters
+  setIsRightColumnCollapsed: (collapsed) => set({ isRightColumnCollapsed: collapsed }),
+  toggleRightColumn: () => set((state) => ({ isRightColumnCollapsed: !state.isRightColumnCollapsed })),
 
   // Executor setters
   setIsRunning: (running) => set({ isRunning: running }),

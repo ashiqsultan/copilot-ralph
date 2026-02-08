@@ -4,14 +4,23 @@ import RequirementsList from './RequirementsList'
 import Intro from './Intro'
 import ProgressTab from './ProgressTab'
 import GitLogsTab from './GitLogsTab'
-import { IconFileText, IconHistory, IconBrandGit } from '@tabler/icons-react'
+import {
+  IconFileText,
+  IconHistory,
+  IconBrandGit,
+  IconLayoutSidebarRightCollapse,
+  IconLayoutSidebarRightExpand
+} from '@tabler/icons-react'
 import TabHeaderItem from './TabHeaderItem'
+import Tooltip from './Tooltip'
 
 const LeftColumn = () => {
   const folderPath = useAppStore((state) => state.folderPath)
   const hasPrdFile = useAppStore((state) => state.hasPrdFile)
   const setHasPrdFile = useAppStore((state) => state.setHasPrdFile)
   const setPrdItems = useAppStore((state) => state.setPrdItems)
+  const isRightColumnCollapsed = useAppStore((state) => state.isRightColumnCollapsed)
+  const toggleRightColumn = useAppStore((state) => state.toggleRightColumn)
 
   const [activeTab, setActiveTab] = useState('requirements')
 
@@ -54,31 +63,45 @@ const LeftColumn = () => {
       {folderPath && hasPrdFile && (
         <>
           {/* Tab headers */}
-          <div className="flex border-b border-gh-border mb-4">
-            <TabHeaderItem
-              id="requirements"
-              activeId={activeTab}
-              onClick={setActiveTab}
-              tooltipText="Requirements"
-              Icon={IconFileText}
-              label="Requirement"
-            />
-            <TabHeaderItem
-              id="progress"
-              activeId={activeTab}
-              onClick={setActiveTab}
-              tooltipText="Progress"
-              Icon={IconHistory}
-              label="Progress"
-            />
-            <TabHeaderItem
-              id="gitLogs"
-              activeId={activeTab}
-              onClick={setActiveTab}
-              tooltipText="Git Logs"
-              Icon={IconBrandGit}
-              label="Git"
-            />
+          <div className="flex justify-between border-b border-gh-border mb-4">
+            <div className="flex">
+              <TabHeaderItem
+                id="requirements"
+                activeId={activeTab}
+                onClick={setActiveTab}
+                tooltipText="Requirements"
+                Icon={IconFileText}
+                label="Requirement"
+              />
+              <TabHeaderItem
+                id="progress"
+                activeId={activeTab}
+                onClick={setActiveTab}
+                tooltipText="Progress"
+                Icon={IconHistory}
+                label="Progress"
+              />
+              <TabHeaderItem
+                id="gitLogs"
+                activeId={activeTab}
+                onClick={setActiveTab}
+                tooltipText="Git Logs"
+                Icon={IconBrandGit}
+                label="Git"
+              />
+            </div>
+
+            {/* Collapse/Expand Right Column button */}
+            {!isRightColumnCollapsed && (
+              <button
+                onClick={toggleRightColumn}
+                className={
+                  'p-2 rounded-md text-gh-text-muted hover:text-gh-text hover:bg-gh-surface transition-colors'
+                }
+              >
+                <IconLayoutSidebarRightCollapse size={20} strokeWidth={1.5} />
+              </button>
+            )}
           </div>
 
           {/* Tab content */}
