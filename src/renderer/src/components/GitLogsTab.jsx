@@ -3,6 +3,9 @@ import { useAppStore } from '../store/appStore'
 import { IconChevronLeft } from '@tabler/icons-react'
 import GitDiffViewer from './GitDiffViewer'
 
+const genSmallCommitMsg = (selectedCommit) =>
+  selectedCommit.hash.slice(0, 7) + selectedCommit.message
+
 const GitLogsTab = () => {
   const folderPath = useAppStore((state) => state.folderPath)
   const [commits, setCommits] = useState([])
@@ -119,13 +122,13 @@ const GitLogsTab = () => {
   const renderBreadcrumb = () => {
     if (!selectedCommit) return null
     return (
-      <div className="flex items-center gap-1 mb-2">
+      <div className="flex items-center gap-1 mb-3">
         <button
           onClick={handleBack}
-          className="text-gh-text-secondary hover:text-gh-text-primary transition-colors flex items-center gap-0.5 text-xs"
+          className="text-gh-text-secondary hover:text-gh-text-primary transition-colors flex items-center gap-0.5 text-sm cursor-pointer"
         >
           <IconChevronLeft size={14} />
-          {selectedFile ? 'Files' : 'Commits'}
+          {selectedFile ? 'Files' : 'Commit'}
         </button>
         <span className="text-gh-text-muted text-xs truncate">
           / {selectedCommit.hash.slice(0, 7)} {selectedCommit.message}
@@ -168,7 +171,7 @@ const GitLogsTab = () => {
           <span className="text-gh-text-secondary text-sm">Changed Files</span>
           <button
             onClick={loadGitLogs}
-            className="text-xs bg-gh-green hover:bg-gh-green-hover text-white px-3 py-1 rounded"
+            className="text-xs bg-gh-green hover:bg-gh-green-hover text-white px-3 py-1 rounded cursor-pointer"
           >
             Refresh
           </button>
