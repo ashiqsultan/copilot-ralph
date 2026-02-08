@@ -5,6 +5,7 @@ import ConfirmDialog from './ConfirmDialog'
 import FileReferenceDropdown from './FileReferenceDropdown'
 import RequirementsView from './RequirementsView'
 import Tooltip from './Tooltip'
+import NoPRDItemsView from './NoPRDItemsView'
 
 const RequirementsList = () => {
   const folderPath = useAppStore((state) => state.folderPath)
@@ -393,14 +394,16 @@ const RequirementsList = () => {
         </div>
       )}
 
-      {/* Requirements List */}
-      <RequirementsView
-        prdItems={prdItems}
-        workingItemId={workingItemId}
-        onEdit={handleEditItem}
-        onDelete={handleDeleteItem}
-      />
-
+      {prdItems.length === 0 ? (
+        <NoPRDItemsView onCreateClick={handleCreateNewRequirement} />
+      ) : (
+        <RequirementsView
+          prdItems={prdItems}
+          workingItemId={workingItemId}
+          onEdit={handleEditItem}
+          onDelete={handleDeleteItem}
+        />
+      )}
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog
         isOpen={showDeleteDialog}
