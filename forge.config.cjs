@@ -20,6 +20,7 @@ module.exports = {
     },
     {
       name: '@electron-forge/maker-dmg',
+      platforms: ['darwin'],
       config: {
         icon: './build/icon.icns',
         format: 'ULFO'
