@@ -1,6 +1,25 @@
 import { app, shell, BrowserWindow, ipcMain, dialog, screen, Menu } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
+import { spawn } from 'node:child_process'
+
+// Handle Squirrel.Windows startup events (install/uninstall/update/shortcut creation)
+if (process.platform === 'win32') {
+  const squirrelCommand = process.argv[1]
+  if (
+    squirrelCommand === '--squirrel-install' ||
+    squirrelCommand === '--squirrel-updated' ||
+    squirrelCommand === '--squirrel-uninstall' ||
+    squirrelCommand === '--squirrel-obsolete'
+  ) {
+    if (squirrelCommand === '--squirrel-uninstall') {
+      // Remove desktop and start menu shortcuts
+      const updateExe = join(process.execPath, '..', '..', 'Update.exe')
+      spawn(updateExe, ['--removeShortcut', process.execPath], { detached: true })
+    }
+    app.quit()
+  }
+}
 import icon from '../../resources/icon.png?asset'
 import path from 'node:path'
 import fs from 'node:fs/promises'

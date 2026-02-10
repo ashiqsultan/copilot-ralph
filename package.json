@@ -1,7 +1,7 @@
 {
   "name": "copilot_ralph",
   "version": "1.0.0",
-  "description": "An Electron application with React",
+  "description": "A Desktop UI for Copilot to vibe code in Ralph mode",
   "main": "./dist/main/index.js",
   "author": "Ashiq Sultan",
   "homepage": "https://electron-vite.org",
@@ -31,6 +31,7 @@
   "devDependencies": {
     "@electron-forge/cli": "^7.6.0",
     "@electron-forge/maker-dmg": "^7.6.0",
+    "@electron-forge/maker-squirrel": "^7.11.1",
     "@electron-forge/maker-zip": "^7.6.0",
     "@electron-toolkit/eslint-config": "^2.1.0",
     "@electron-toolkit/eslint-config-prettier": "^3.0.0",
