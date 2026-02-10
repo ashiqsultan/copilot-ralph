@@ -1,18 +1,24 @@
 # Copilot Ralph
 
-## What is this
+A desktop application to vibe code using GitHub Copilot. Define your tasks in a simple UI to build them in a Ralph loop way.
 
-A desktop application to define requirements in a simple UI and execute using copilot in a loop mode.
+<div align="center"><img src="screenshots/ss02.png" alt="Copilot Ralph screenshot" width="640"></div>
 
-### Benifits
+## Download
 
-- Contains plan mode
-- Each requirement runs in its own call, so the context window can focus on the current task
-- Does git commit on each change
-- View what files changed in git viewet
+**MacOS:** [Download link](https://github.com/ashiqsultan/copilot-ralph/releases/download/v1.0.0/CopilotRalph.dmg) (universal dmg)
+
+>For checksum check [Releases page](https://github.com/ashiqsultan/copilot-ralph/releases/).
+
+## Whats included
+
+- Plan mode
+- Each requirement runs in a separate call, to prevent llm context rot.
+- Git commit on each task
+- View files chanes on each task in git diff view
 - Full visibiliy on whats happening as everything is store as plain json and txt files.
 
-### How it works
+## How it works
 
 The requirements are stored in plain JSON file
 Plan mode is optional, but recommended. The entire plan is sent as a single call to AI.
@@ -36,3 +42,5 @@ Use npm or bun but fallback to npm if build not working
 - Build production installer -> `npm run make`
 
 The front end is built in React using Vite. Running the `npm run built` command will create the `dist` folder which contains the final code to be packaged.
+
+
