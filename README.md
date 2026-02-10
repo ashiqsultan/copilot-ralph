@@ -1,5 +1,16 @@
 # Copilot Ralph
 
+<p>
+	<img src="screenshots/ss02.png" alt="Copilot Ralph screenshot" width="640">
+</p>
+
+## Download
+
+**macOS (Universal DMG, v1.0.0):** [Download Release](https://github.com/ashiqsultan/copilot-ralph/releases/download/v1.0.0/CopilotRalph.dmg)
+
+>If you need a checksum or additional installer formats, please check [Releases page](https://github.com/ashiqsultan/copilot-ralph/releases/).
+
+
 ## What is this
 
 A desktop application to define requirements in a simple UI and execute using copilot in a loop mode.
@@ -36,3 +47,16 @@ Use npm or bun but fallback to npm if build not working
 - Build production installer -> `npm run make`
 
 The front end is built in React using Vite. Running the `npm run built` command will create the `dist` folder which contains the final code to be packaged.
+
+
+
+**Installation (macOS)**
+
+1. Download the `.dmg` file from the link above.
+2. Open the disk image and drag the "Copilot Ralph" app into your `Applications` folder.
+3. Eject the disk image and run the app from `Applications`.
+
+If macOS prevents the app from opening due to security settings, open **System Settings → Privacy & Security** and click "Open Anyway" for Copilot Ralph, or right-click the app and choose "Open" to bypass Gatekeeper for this app.
+
+
+
