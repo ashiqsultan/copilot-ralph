@@ -1,7 +1,7 @@
 {
   "name": "copilot_ralph",
   "version": "1.0.0",
-  "description": "An Electron application with React",
+  "description": "A Desktop UI for Copilot to vibe code in Ralph mode",
   "main": "./dist/main/index.js",
   "author": "Ashiq Sultan",
   "homepage": "https://electron-vite.org",

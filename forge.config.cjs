@@ -3,7 +3,7 @@ module.exports = {
     name: 'Copilot Ralph',
     executableName: 'copilot_ralph',
     icon: './build/icon',
-    appBundleId: 'com.example.copilot-ralph',
+    appBundleId: 'com.ashiqsultan.copilot-ralph',
     osxSign: {},
     osxNotarize: process.env.APPLE_ID
       ? {
@@ -22,6 +22,7 @@ module.exports = {
       name: '@electron-forge/maker-dmg',
       platforms: ['darwin'],
       config: {
+        name: 'CopilotRalph',
         icon: './build/icon.icns',
         format: 'ULFO'
       }
