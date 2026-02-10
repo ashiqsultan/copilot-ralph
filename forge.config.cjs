@@ -25,6 +25,15 @@ module.exports = {
         icon: './build/icon.icns',
         format: 'ULFO'
       }
+    },
+    {
+      name: '@electron-forge/maker-squirrel',
+      platforms: ['win32'],
+      config: {
+        name: 'CopilotRalph',
+        setupIcon: './build/icon.ico',
+        iconUrl: 'https://raw.githubusercontent.com/AshiqSultan/copilot-ralph/main/build/icon.ico'
+      }
     }
   ]
 }
