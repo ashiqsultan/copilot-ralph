@@ -8,7 +8,13 @@ A desktop application to vibe code using GitHub Copilot. Define your tasks in a 
 
 **MacOS:** [Download link](https://github.com/ashiqsultan/copilot-ralph/releases/download/v1.0.0/CopilotRalph.dmg) (universal dmg)
 
->For checksum check [Releases page](https://github.com/ashiqsultan/copilot-ralph/releases/).
+> For checksum check [Releases page](https://github.com/ashiqsultan/copilot-ralph/releases/).
+
+## Requirement
+
+You need to have copilot cli installed
+
+If not please refer [GitHub Copilot CLI Installation](https://github.com/github/copilot-cli?tab=readme-ov-file#installation)
 
 ## Whats included
 
@@ -42,5 +48,3 @@ Use npm or bun but fallback to npm if build not working
 - Build production installer -> `npm run make`
 
 The front end is built in React using Vite. Running the `npm run built` command will create the `dist` folder which contains the final code to be packaged.
-
-
