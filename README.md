@@ -2,7 +2,9 @@
 
 A desktop application to vibe code using GitHub Copilot. Define your tasks in a simple UI to build them in a Ralph loop way.
 
-<div align="center"><img src="screenshots/ss02.png" alt="Copilot Ralph screenshot" width="640"></div>
+<div align="center">
+<img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3NrbWJuaG13MGd0MWc4NnA3enprYTBmdHpkaTF5cGk4cGx6MDRyeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/32VICBVsLCKNwgJCFa/giphy.gif" width="520">
+</div>
 
 ## Download
 
@@ -25,6 +27,14 @@ If not please refer [GitHub Copilot CLI Installation](https://github.com/github/
 - Full visibiliy on whats happening as everything is store as plain json and txt files.
 
 ## How it works
+
+<div align="center">
+<img width="620" height="480" alt="copilotralph_arch" src="https://github.com/user-attachments/assets/1e4c5851-db00-41ab-879c-bd7ae981f0c8" />
+</div>
+
+### Video demo
+[![Copilot ralph demo](https://img.youtube.com/vi/U796vzV5oXc/0.jpg)](https://www.youtube.com/watch?v=U796vzV5oXc)
+
 
 The requirements are stored in plain JSON file
 Plan mode is optional, but recommended. The entire plan is sent as a single call to AI.
