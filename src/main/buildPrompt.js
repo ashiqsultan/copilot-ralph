@@ -1,6 +1,6 @@
 function buildPrompt(id, title, description = '', plan = '', progressTxt = '') {
-  if (id === null || id === undefined) throw 'id  required';
-  if (!title) throw 'title required';
+  if (id === null || id === undefined) throw 'id  required'
+  if (!title) throw 'title required'
 
   return `You are an autonomous coding agent. 
   You must complete the following requirement.
@@ -10,10 +10,6 @@ ID: ${id}
 Title: ${title}
 Description: ${description}
 Plan:${plan}
-
-## Progress
-This section contains the understandings from previous iterations. Can also be empty if this is a initial call.
-${progressTxt}
 
 ## INSTRUCTIONS
 - Analyze the requirement thoroughly
@@ -31,17 +27,19 @@ IMPORTANT
 - Never ask further questions  - make reasonable assumptions and proceed
 - Never read folders like node_modules or .venv or any big folders that is typically git ignored
 
+## Progress
+This section contains notes from previous iterations. Can also be empty if this is a initial call.
+${progressTxt}
+
 ## Completion
-When the implementation is fully complete and working, respond with:
+When the implementation is completed and working, respond with:
 <status>done</status>
 <summary>
-[Provide a concise summary of:
-- Key decisions made when implementing the requirement
-- Any important notes]
-- Dont include any code or commands. Just have plain text.
+[Provide a small concise note about your implementation, include key decision made. 
+Dont include any code or commands. Just have plain text]
 </summary>
 
-Begin implementation now.`;
+Begin implementation now.`
 }
 
 export default buildPrompt;
